@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Per Andrea: Costantino</title>
+  <style>
+    :root{
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --primary:#1e293b;
+      --primary2:#334155;
+      --accent:#f59e0b;
+      --ok:#dcfce7;
+      --okText:#166534;
+      --bad:#fee2e2;
+      --badText:#991b1b;
+      --line:#e2e8f0;
+    }
+    * { box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #fff7ed 0%, #f8fafc 20%, #f8fafc 100%);
+      color:var(--text);
+    }
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:20px;
+    }
+    .hero{
+      background: linear-gradient(135deg, var(--primary) 0%, #0f172a 100%);
+      color:white;
+      border-radius:24px;
+      padding:28px;
+      box-shadow:0 16px 40px rgba(15,23,42,.18);
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    h1{
+      margin:0;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height:1.1;
+    }
+    .subtitle{
+      margin-top:12px;
+      color:#e2e8f0;
+      line-height:1.7;
+      font-size:1.05rem;
+      max-width: 60ch;
+    }
+    .hero-box{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:18px;
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      justify-content:center;
+    }
+    .hero-box b{ font-size:1.05rem; }
+    .pill-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.12);
+      font-size:.95rem;
+    }
+
+    .section{
+      margin-top:22px;
+      background:rgba(255,255,255,.65);
+      border:1px solid rgba(226,232,240,.9);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:0 10px 28px rgba(15,23,42,.05);
+      backdrop-filter: blur(5px);
+    }
+    .section h2{
+      margin:0 0 8px 0;
+      font-size:1.6rem;
+    }
+    .section p.lead{
+      margin:0 0 16px 0;
+      color:var(--muted);
+      line-height:1.7;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap:14px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      box-shadow:0 6px 18px rgba(15,23,42,.04);
+    }
+    .card h3{
+      margin:0 0 8px 0;
+      font-size:1.05rem;
+    }
+    .card p{
+      margin:0;
+      line-height:1.65;
+      color:var(--muted);
+      font-size:.98rem;
+    }
+    .card strong{
+      color:var(--text);
+    }
+    .big-fact{
+      grid-column: span 2;
+    }
+    .timeline{
+      display:grid;
+      gap:12px;
+      margin-top:10px;
+    }
+    .step{
+      display:grid;
+      grid-template-columns: 110px 1fr;
+      gap:14px;
+      align-items:start;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px 16px;
+    }
+    .year{
+      font-weight:700;
+      color:white;
+      background:var(--primary2);
+      padding:10px 12px;
+      border-radius:12px;
+      text-align:center;
+    }
+    .step p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.65;
+    }
+    .accordion{
+      display:grid;
+      gap:12px;
+      margin-top:10px;
+    }
+    .acc-btn{
+      width:100%;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:16px;
+      padding:16px;
+      text-align:left;
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      box-shadow:0 6px 18px rgba(15,23,42,.04);
+      font-size:1rem;
+    }
+    .acc-btn:hover{ background:#f8fafc; }
+    .acc-content{
+      display:none;
+      background:#fffaf0;
+      border:1px solid #fde68a;
+      border-top:none;
+      border-radius:0 0 16px 16px;
+      padding:14px 16px;
+      color:#6b4f00;
+      line-height:1.7;
+      margin-top:-10px;
+    }
+    .acc-wrap.open .acc-content{ display:block; }
+    .acc-wrap.open .chev{ transform:rotate(180deg); }
+    .chev{ transition:transform .2s ease; font-weight:bold; }
+
+    .quiz-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:16px;
+      flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .progress{
+      height:12px;
+      background:#e2e8f0;
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:10px;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg, #f59e0b, #fb923c);
+      transition:width .25s ease;
+    }
+    .q{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:18px;
+      padding:16px;
+      margin-top:12px;
+    }
+    .q h4{
+      margin:0 0 12px 0;
+      font-size:1rem;
+      line-height:1.5;
+    }
+    .opts{
+      display:grid;
+      gap:8px;
+    }
+    label.opt{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:12px 12px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      cursor:pointer;
+      background:#fff;
+      line-height:1.5;
+      user-select:none;
+    }
+    label.opt input{ margin-top:3px; }
+    .opt.selected{ border-color:#0f172a; background:#f8fafc; }
+    .opt.correct{ background:var(--ok); border-color:#86efac; color:var(--okText); font-weight:700; }
+    .opt.wrong{ background:var(--bad); border-color:#fca5a5; color:var(--badText); }
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:16px;
+      align-items:center;
+    }
+    button.main{
+      border:none;
+      background:var(--primary);
+      color:#fff;
+      padding:14px 18px;
+      border-radius:14px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 8px 20px rgba(15,23,42,.15);
+    }
+    button.main:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+    }
+    .summary{
+      margin-top:18px;
+      display:none;
+      border-radius:18px;
+      padding:16px;
+      border:1px solid #dbeafe;
+      background:#eff6ff;
+      line-height:1.7;
+    }
+    .summary.show{ display:block; }
+    .footer-note{
+      color:var(--muted);
+      font-size:.95rem;
+      line-height:1.65;
+    }
+    .small{
+      font-size:.92rem;
+      color:var(--muted);
+      line-height:1.65;
+    }
+    .tag{
+      display:inline-block;
+      background:#fff7ed;
+      color:#92400e;
+      border:1px solid #fed7aa;
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:.85rem;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    @media (max-width: 900px){
+      .hero-grid, .grid { grid-template-columns:1fr; }
+      .big-fact{ grid-column: auto; }
+      .step{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="tag">Storia facile per Andrea</div>
+          <h1>Per Andrea: Costantino</h1>
+          <p class="subtitle">
+            Questa pagina racconta Costantino con parole semplici. Puoi leggere a piccoli pezzi, aprire i riquadri
+            e poi fare il quiz finale. Il punteggio si vede solo alla fine.
+          </p>
+          <div class="pill-row">
+            <div class="pill">🏛️ Imperatore romano</div>
+            <div class="pill">✝️ Cristiani più liberi</div>
+            <div class="pill">🏙️ Costantinopoli</div>
+            <div class="pill">⚔️ Ponte Milvio</div>
+          </div>
+        </div>
+        <div class="hero-box">
+          <b>Tre idee da ricordare</b>
+          <div>1. Costantino era un imperatore molto importante.</div>
+          <div>2. Nel 313 d.C. aiutò i cristiani ad avere più libertà.</div>
+          <div>3. Fondò Costantinopoli, una città famosa.</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>Chi era Costantino?</h2>
+      <p class="lead">Leggi questi riquadri: sono brevi e facili. Clicca per aprirli e chiuderli.</p>
+
+      <div class="accordion">
+        <div class="acc-wrap open">
+          <button class="acc-btn" type="button" onclick="toggleAcc(this)">
+            <span>1. Chi era?</span><span class="chev">⌄</span>
+          </button>
+          <div class="acc-content">
+            Costantino fu un <strong>imperatore romano</strong>. Vuol dire che governava una parte molto grande del mondo antico.
+          </div>
+        </div>
+
+        <div class="acc-wrap">
+          <button class="acc-btn" type="button" onclick="toggleAcc(this)">
+            <span>2. Perché è famoso?</span><span class="chev">⌄</span>
+          </button>
+          <div class="acc-content">
+            È famoso perché cambiò la storia: aiutò i cristiani, vinse battaglie importanti e fondò una città nuova e famosa.
+          </div>
+        </div>
+
+        <div class="acc-wrap">
+          <button class="acc-btn" type="button" onclick="toggleAcc(this)">
+            <span>3. Cosa fece per i cristiani?</span><span class="chev">⌄</span>
+          </button>
+          <div class="acc-content">
+            Con l’<strong>Editto di Milano</strong> del <strong>313 d.C.</strong>, i cristiani poterono praticare la loro religione con più libertà.
+          </div>
+        </div>
+
+        <div class="acc-wrap">
+          <button class="acc-btn" type="button" onclick="toggleAcc(this)">
+            <span>4. Quale città è legata a lui?</span><span class="chev">⌄</span>
+          </button>
+          <div class="acc-content">
+            Costantino rese molto importante <strong>Costantinopoli</strong>. Oggi quella città si chiama <strong>Istanbul</strong>.
+          </div>
+        </div>
+
+        <div class="acc-wrap">
+          <button class="acc-btn" type="button" onclick="toggleAcc(this)">
+            <span>5. Quale battaglia è famosa?</span><span class="chev">⌄</span>
+          </button>
+          <div class="acc-content">
+            La battaglia più famosa è quella del <strong>Ponte Milvio</strong>. Dopo quella vittoria, Costantino fu ancora più forte.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Notizie facili su Costantino</h2>
+      <p class="lead">Qui trovi più informazioni, ma sempre semplici.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Un imperatore molto importante</h3>
+          <p>Costantino governò l’Impero romano in un tempo pieno di cambiamenti. Il suo nome è ricordato perché fece scelte che cambiarono la storia.</p>
+        </div>
+        <div class="card">
+          <h3>L’Editto di Milano</h3>
+          <p>Nel <strong>313 d.C.</strong> Costantino e Licinio permisero ai cristiani di vivere la loro fede senza essere perseguitati come prima.</p>
+        </div>
+        <div class="card">
+          <h3>Costantinopoli</h3>
+          <p>Fondò o rese molto importante una nuova capitale: <strong>Costantinopoli</strong>. Era una città strategica e ricca di vita.</p>
+        </div>
+        <div class="card">
+          <h3>La posizione della città</h3>
+          <p>Costantinopoli si trovava in un punto molto utile tra Europa e Asia. Per questo era facile controllare commerci e spostamenti.</p>
+        </div>
+        <div class="card">
+          <h3>Il cristianesimo</h3>
+          <p>Costantino è ricordato perché fece diventare il cristianesimo più libero e più importante nell’Impero romano.</p>
+        </div>
+        <div class="card">
+          <h3>Una vittoria famosa</h3>
+          <p>La battaglia del <strong>Ponte Milvio</strong> è una delle sue vittorie più note. Dopo quella vittoria, il suo potere aumentò molto.</p>
+        </div>
+        <div class="card big-fact">
+          <h3>Perché bisogna ricordarlo?</h3>
+          <p>Perché Costantino non fu solo un imperatore: fu un personaggio che cambiò l’Impero romano, la città di Costantinopoli e la storia del cristianesimo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Linea del tempo facile</h2>
+      <p class="lead">Questa linea del tempo aiuta a mettere in ordine le cose.</p>
+
+      <div class="timeline">
+        <div class="step">
+          <div class="year">Prima</div>
+          <p>Costantino nasce e cresce in un mondo romano pieno di lotte per il potere.</p>
+        </div>
+        <div class="step">
+          <div class="year">312</div>
+          <p>Vince la battaglia del Ponte Milvio, molto famosa nella storia romana.</p>
+        </div>
+        <div class="step">
+          <div class="year">313</div>
+          <p>Con l’Editto di Milano dà più libertà ai cristiani.</p>
+        </div>
+        <div class="step">
+          <div class="year">Dopo</div>
+          <p>Rende importante Costantinopoli, che diventa una città centrale per molti anni.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Frase da ricordare</h2>
+      <p class="lead">Se Andrea ricorda questa frase, ha già capito molto.</p>
+      <div class="card" style="background:#fffaf0;border-color:#fde68a;">
+        <p style="font-size:1.08rem;">
+          <strong>Costantino era un imperatore romano molto importante perché aiutò i cristiani, vinse al Ponte Milvio e fece crescere Costantinopoli.</strong>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="quizSection">
+      <div class="quiz-head">
+        <div>
+          <h2>Quiz finale: 20 domande</h2>
+          <p class="lead" style="margin-bottom:0;">Rispondi con calma. Le risposte corrette o sbagliate si vedono solo quando premi il pulsante finale.</p>
+        </div>
+        <div style="min-width:240px; flex:1;">
+          <div class="small">Domande completate: <strong id="answeredCount">0/20</strong></div>
+          <div class="progress"><div class="bar" id="bar"></div></div>
+        </div>
+      </div>
+
+      <div id="quiz"></div>
+
+      <div class="actions">
+        <button class="main" id="submitBtn" onclick="submitQuiz()" disabled>Controlla il quiz</button>
+        <span class="footer-note" id="hint">Devi rispondere a tutte le domande prima di controllare.</span>
+      </div>
+
+      <div class="summary" id="summary"></div>
+    </section>
+  </div>
+
+<script>
+  function toggleAcc(btn){
+    const wrap = btn.parentElement;
+    wrap.classList.toggle('open');
+  }
+
+  const questions = [
+    ["Chi era Costantino?", ["Un imperatore romano", "Un pittore", "Un cuoco"], 0],
+    ["In che epoca visse?", ["Nell'antichità", "Nel futuro", "Nel 2000"], 0],
+    ["Quale religione aiutò di più?", ["Cristianesimo", "Buddismo", "Islam"], 0],
+    ["Che cosa fece nel 313 d.C.?", ["Diede più libertà ai cristiani", "Tolse le città", "Inventò la scuola"], 0],
+    ["Come si chiama l'accordo legato al 313 d.C.?", ["Editto di Milano", "Editto di Roma", "Editto di Torino"], 0],
+    ["Quale battaglia è famosa?", ["Ponte Milvio", "Waterloo", "Austerlitz"], 0],
+    ["Costantinopoli oggi si chiama...", ["Istanbul", "Atene", "Siviglia"], 0],
+    ["Costantino è famoso perché...", ["cambiò la storia", "inventò il telefono", "scoprì l'America"], 0],
+    ["Era un...", ["imperatore", "contadino", "medico"], 0],
+    ["L'Impero romano era...", ["molto grande", "un villaggio piccolo", "un'isola"], 0],
+    ["La città di Costantinopoli era importante perché...", ["era in un punto strategico", "era nel deserto", "era su una montagna senza strade"], 0],
+    ["Costantino rese il cristianesimo...", ["più libero", "proibito", "dimenticato"], 0],
+    ["Il Ponte Milvio è una...", ["battaglia famosa", "moneta", "legge moderna"], 0],
+    ["Costantino è ricordato anche per...", ["aver fondato una città importante", "aver creato i videogiochi", "aver disegnato fumetti"], 0],
+    ["Quando i cristiani ebbero più libertà?", ["313 d.C.", "1492 d.C.", "2026 d.C."], 0],
+    ["Qual è una frase corretta?", ["Costantino fu un imperatore romano", "Costantino fu un astronauta", "Costantino fu un gatto"], 0],
+    ["Il nome della città legata a lui contiene...", ["Costanti-", "Roma-", "Grecia-"], 0],
+    ["Costantino è importante per la storia di...", ["Roma e cristianesimo", "Solo dei dinosauri", "Solo dei mari"], 0],
+    ["Dopo la vittoria al Ponte Milvio, Costantino...", ["diventò più forte", "sparì", "si fermò per sempre"], 0],
+    ["Qual è il riassunto giusto?", ["Imperatore, cristiani, Costantinopoli", "Pittore, mare, stelle", "Cuoco, neve, montagna"], 0]
+  ];
+
+  const quizDiv = document.getElementById("quiz");
+  const answeredCount = document.getElementById("answeredCount");
+  const bar = document.getElementById("bar");
+  const submitBtn = document.getElementById("submitBtn");
+  const hint = document.getElementById("hint");
+  const summary = document.getElementById("summary");
+
+  const state = Array(questions.length).fill(null);
+  let submitted = false;
+
+  function updateProgress(){
+    const answered = state.filter(v => v !== null).length;
+    answeredCount.textContent = `${answered}/${questions.length}`;
+    bar.style.width = `${answered / questions.length * 100}%`;
+    submitBtn.disabled = submitted || answered !== questions.length;
+    hint.textContent = submitted ? "Quiz già controllato." : (answered === questions.length ? "Tutte le domande sono pronte." : "Devi rispondere a tutte le domande prima di controllare.");
+  }
+
+  function renderQuiz(){
+    quizDiv.innerHTML = "";
+    questions.forEach((q, i) => {
+      const box = document.createElement("div");
+      box.className = "q";
+      box.innerHTML = `<h4>${i+1}. ${q[0]}</h4>`;
+      const opts = document.createElement("div");
+      opts.className = "opts";
+
+      q[1].forEach((opt, j) => {
+        const id = `q${i}_o${j}`;
+        const label = document.createElement("label");
+        label.className = "opt";
+        label.setAttribute("for", id);
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = `q${i}`;
+        input.id = id;
+        input.value = j;
+        input.disabled = submitted;
+        input.addEventListener("change", () => {
+          if (submitted) return;
+          state[i] = j;
+          renderQuiz();
+          updateProgress();
+        });
+
+        const text = document.createElement("span");
+        text.textContent = opt;
+
+        label.appendChild(input);
+        label.appendChild(text);
+        opts.appendChild(label);
+      });
+
+      box.appendChild(opts);
+      quizDiv.appendChild(box);
+
+      // Show selection or results.
+      const currentLabels = box.querySelectorAll("label.opt");
+      currentLabels.forEach((lab, j) => {
+        const input = lab.querySelector("input");
+        if (state[i] === j) lab.classList.add("selected");
+        if (submitted) {
+          if (j === q[2]) lab.classList.add("correct");
+          if (state[i] === j && state[i] !== q[2]) lab.classList.add("wrong");
+          input.disabled = true;
+        }
+      });
+    });
+  }
+
+  function submitQuiz(){
+    submitted = true;
+    renderQuiz();
+    updateProgress();
+
+    let score = 0;
+    const wrongItems = [];
+
+    questions.forEach((q, i) => {
+      if (state[i] === q[2]) score++;
+      else wrongItems.push({
+        num: i + 1,
+        question: q[0],
+        correct: q[1][q[2]]
+      });
+    });
+
+    summary.className = "summary show";
+    summary.innerHTML = `
+      <strong>Risultato finale:</strong> hai risposto bene a <strong>${score}</strong> domande su <strong>${questions.length}</strong>.<br><br>
+      <strong>Le risposte giuste sono:</strong> quelle evidenziate in verde.<br>
+      <strong>Le risposte sbagliate</strong> sono evidenziate in rosso.<br><br>
+      <strong>Domande da ripassare:</strong> ${wrongItems.length === 0 ? "Nessuna, bravo!" : wrongItems.map(x => `${x.num}`).join(", ")}.
+    `;
+    document.getElementById("quizSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  renderQuiz();
+  updateProgress();
+</script>
+</body>
+</html>
